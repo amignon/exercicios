@@ -15,14 +15,14 @@ function detectarLinguagem(texto) {
   return '';
 }
 
-export function separarResolucao(texto) {
+export function separarResolucao(texto, inferirCodigo = true) {
   const blocos = [];
   const cercas = /^[ \t]*\x60{3}([\w+-]*)[ \t]*\r?\n([\s\S]*?)^[ \t]*\x60{3}[ \t]*(?=\r?$)/gm;
   let cursor = 0;
 
   function separarTexto(trecho) {
     if (!trecho.trim()) return;
-    const linguagem = detectarLinguagem(trecho);
+    const linguagem = inferirCodigo && detectarLinguagem(trecho);
     if (linguagem) blocos.push({ tipo: 'codigo', texto: trecho.trimEnd(), linguagem });
     else blocos.push({ tipo: 'texto', texto: trecho.trim() });
   }
@@ -82,18 +82,23 @@ export function formatarResolucao(texto) {
       }
       continue;
     }
-    const painel = elemento('div', undefined, 'code-panel');
-    const rotulo = linguagens[bloco.linguagem]?.nome ?? 'Código';
-    const pre = elemento('pre');
-    pre.tabIndex = 0;
-    pre.setAttribute('aria-label', rotulo);
-    const codigo = elemento('code');
-    for (const parte of colorirCodigo(bloco.texto, bloco.linguagem)) {
-      codigo.append(parte.tipo ? elemento('span', parte.texto, 'syntax-' + parte.tipo) : parte.texto);
-    }
-    pre.append(codigo);
-    painel.append(elemento('div', rotulo, 'code-language'), pre);
-    corpo.append(painel);
+    corpo.append(formatarCodigo(bloco.texto, bloco.linguagem));
   }
   return corpo;
+}
+
+export function formatarCodigo(texto, linguagem) {
+  const chave = Object.keys(linguagens).find(id => linguagens[id].aliases.includes(linguagem));
+  const painel = elemento('div', undefined, 'code-panel');
+  const rotulo = linguagens[chave]?.nome ?? 'Código';
+  const pre = elemento('pre');
+  pre.tabIndex = 0;
+  pre.setAttribute('aria-label', rotulo);
+  const codigo = elemento('code');
+  for (const parte of colorirCodigo(texto, chave)) {
+    codigo.append(parte.tipo ? elemento('span', parte.texto, 'syntax-' + parte.tipo) : parte.texto);
+  }
+  pre.append(codigo);
+  painel.append(elemento('div', rotulo, 'code-language'), pre);
+  return painel;
 }

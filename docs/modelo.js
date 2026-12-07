@@ -1,3 +1,5 @@
+export const formatosConteudo = ['texto', 'markdown', 'html'];
+
 export function validarCatalogo(dados) {
   if (dados?.versao !== 1 || !Array.isArray(dados.disciplinas)) {
     throw new Error('Arquivo de catálogo inválido.');
@@ -19,6 +21,11 @@ export function validarCatalogo(dados) {
   validarItens(dados.disciplinas, ['nome'], disciplina => {
     validarItens(disciplina.topicos, ['nome'], topico => {
       validarItens(topico.exercicios, ['titulo', 'enunciado'], exercicio => {
+        for (const campo of ['enunciadoFormato', 'resolucaoFormato']) {
+          if (exercicio[campo] !== undefined && !formatosConteudo.includes(exercicio[campo])) {
+            throw new Error('O formato do enunciado ou da resolução é inválido.');
+          }
+        }
         if (exercicio.resolucao !== undefined && typeof exercicio.resolucao !== 'string') {
           throw new Error('A sugestão de resolução deve ser um texto.');
         }

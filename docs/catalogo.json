@@ -59,7 +59,9 @@
             {
               "id": "alg2-lista-01-ex-01",
               "titulo": "Exercício 01 · Celsius para Fahrenheit",
-              "enunciado": "Escreva um programa que converta uma temperatura de Celsius para Fahrenheit.\n\nUse a fórmula F = (9/5) × C + 32."
+              "enunciado": "Escreva um programa que converta uma temperatura de Celsius para Fahrenheit.\n\nUse a fórmula F = (9/5) × C + 32.",
+              "resolucaoFormato": "markdown",
+              "resolucao": "A expressão usa números de ponto flutuante para calcular o fator 9/5 sem divisão inteira.\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    double celsius;\n\n    printf(\"Temperatura em Celsius: \");\n    if (scanf(\"%lf\", &celsius) != 1) {\n        puts(\"Temperatura inválida.\");\n        return 1;\n    }\n\n    double fahrenheit = (9.0 / 5.0) * celsius + 32.0;\n    printf(\"Temperatura em Fahrenheit: %.2f\\n\", fahrenheit);\n    return 0;\n}\n```"
             },
             {
               "id": "alg2-lista-01-ex-02",
@@ -100,7 +102,9 @@
             {
               "id": "alg2-lista-02-ex-04",
               "titulo": "Exercício 04 · Fatorial com laço for",
-              "enunciado": "Desenvolva um programa que:\n\n   Solicite ao usuário que insira um número inteiro positivo.\n   Valide a entrada para garantir que o número seja positivo.\n   Calcule o fatorial do número utilizando um loop for.\n   Exiba o resultado do cálculo."
+              "enunciado": "Desenvolva um programa que:\n\n   Solicite ao usuário que insira um número inteiro positivo.\n   Valide a entrada para garantir que o número seja positivo.\n   Calcule o fatorial do número utilizando um loop for.\n   Exiba o resultado do cálculo.",
+              "resolucaoFormato": "markdown",
+              "resolucao": "O laço `for` acumula o produto dos fatores. Antes de multiplicar, o programa verifica se o próximo cálculo cabe no tipo escolhido.\n\n```c\n#include <limits.h>\n#include <stdio.h>\n\nint main(void) {\n    int numero;\n\n    do {\n        printf(\"Digite um inteiro positivo: \");\n        if (scanf(\"%d\", &numero) != 1) {\n            puts(\"Entrada inválida.\");\n            return 1;\n        }\n    } while (numero <= 0);\n\n    unsigned long long fatorial = 1;\n    for (int fator = 2; fator <= numero; fator++) {\n        if (fatorial > ULLONG_MAX / (unsigned long long) fator) {\n            puts(\"O fatorial ultrapassa o valor que o programa consegue armazenar.\");\n            return 1;\n        }\n        fatorial *= (unsigned long long) fator;\n    }\n\n    printf(\"%d! = %llu\\n\", numero, fatorial);\n    return 0;\n}\n```"
             },
             {
               "id": "alg2-lista-02-ex-05",
@@ -141,7 +145,9 @@
             {
               "id": "alg2-lista-03-ex-03",
               "titulo": "Exercício 03 · Diferença entre dois horários",
-              "enunciado": "Imagine que você é um desenvolvedor de software que trabalha em uma aplicação para uma agência de viagens. Parte do seu trabalho é criar uma ferramenta que ajude os clientes a calcularem o tempo de deslocamento entre diferentes horários de saída e chegada de voos ou trens. Para ajudar a agência a fornecer informações precisas sobre os tempos de viagem, você deve desenvolver um programa que calcula a diferença entre dois horários fornecidos pelo usuário.\n\nEscreva um programa em C que solicite dois horários ao usuário (no formato de 24 horas) e mostre a diferença em minutos entre os horários informados. Esta ferramenta é essencial para o planejamento eficiente de conexões e agendamento de viagens.\n\nPara resolver este problema, crie e use as seguintes funções:\n\n   minutos() : recebe hora e minuto como parâmetros e retorna o equivalente em minutos. Esta\n   função é útil para converter horários em uma base comum para facilitar a comparação.\n   diferenca( ): recebe dois tempos em minutos (calculados pela função minutos()) e retorna a\n   diferença entre esses dois tempos, em minutos.\n   Exemplo de uso: Se o usuário informar os horários 2:30 e 1:40, o programa deverá calcular e\n   exibir que a diferença é de 50 minutos.\n\nDica: procure usar o comando scanf formatando a entrada do usuário, ou seja, o usuário deve digitar dois números separados por dois pontos (:), scanf(\"%d:%d\", &hr, &min);"
+              "enunciado": "Imagine que você é um desenvolvedor de software que trabalha em uma aplicação para uma agência de viagens. Parte do seu trabalho é criar uma ferramenta que ajude os clientes a calcularem o tempo de deslocamento entre diferentes horários de saída e chegada de voos ou trens. Para ajudar a agência a fornecer informações precisas sobre os tempos de viagem, você deve desenvolver um programa que calcula a diferença entre dois horários fornecidos pelo usuário.\n\nEscreva um programa em C que solicite dois horários ao usuário (no formato de 24 horas) e mostre a diferença em minutos entre os horários informados. Esta ferramenta é essencial para o planejamento eficiente de conexões e agendamento de viagens.\n\nPara resolver este problema, crie e use as seguintes funções:\n\n   minutos() : recebe hora e minuto como parâmetros e retorna o equivalente em minutos. Esta\n   função é útil para converter horários em uma base comum para facilitar a comparação.\n   diferenca( ): recebe dois tempos em minutos (calculados pela função minutos()) e retorna a\n   diferença entre esses dois tempos, em minutos.\n   Exemplo de uso: Se o usuário informar os horários 2:30 e 1:40, o programa deverá calcular e\n   exibir que a diferença é de 50 minutos.\n\nDica: procure usar o comando scanf formatando a entrada do usuário, ou seja, o usuário deve digitar dois números separados por dois pontos (:), scanf(\"%d:%d\", &hr, &min);",
+              "resolucaoFormato": "markdown",
+              "resolucao": "Cada horário é convertido em minutos a partir da meia-noite. A diferença absoluta reproduz o exemplo de 50 minutos para 2:30 e 1:40.\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint minutos(int hora, int minuto) {\n    return hora * 60 + minuto;\n}\n\nint diferenca(int primeiro, int segundo) {\n    return abs(primeiro - segundo);\n}\n\nint lerHorario(int *hora, int *minuto) {\n    return scanf(\"%d:%d\", hora, minuto) == 2 &&\n           *hora >= 0 && *hora < 24 && *minuto >= 0 && *minuto < 60;\n}\n\nint main(void) {\n    int hora1, minuto1, hora2, minuto2;\n\n    printf(\"Primeiro horário (HH:MM): \");\n    if (!lerHorario(&hora1, &minuto1)) {\n        puts(\"Horário inválido.\");\n        return 1;\n    }\n\n    printf(\"Segundo horário (HH:MM): \");\n    if (!lerHorario(&hora2, &minuto2)) {\n        puts(\"Horário inválido.\");\n        return 1;\n    }\n\n    int total = diferenca(minutos(hora1, minuto1), minutos(hora2, minuto2));\n    printf(\"Diferença: %d minutos.\\n\", total);\n    return 0;\n}\n```"
             },
             {
               "id": "alg2-lista-03-ex-04",
@@ -162,7 +168,9 @@
             {
               "id": "alg2-lista-04-ex-02",
               "titulo": "Exercício 02 · Inversão de um vetor de vendas",
-              "enunciado": "Uma empresa de análise de mercado deseja reorganizar os dados de vendas semanais de seus principais produtos para realizar uma comparação entre o início e o fim da semana. Eles estão monitorando cinco produtos principais e querem inverter a ordem dos dados de vendas para analisar tendências de forma mais eficaz.\n\nEscreva um programa em C que receba um vetor de tamanho 5, representando as vendas de cinco produtos e inverta os valores do vetor. Esse processo ajudará a empresa a entender melhor as variações de vendas entre o início e o final da semana.\n\nExemplo:\n\nV = [4,9,10,8,6]\n\no vetor invertido é [6,8,10,9,4]"
+              "enunciado": "Uma empresa de análise de mercado deseja reorganizar os dados de vendas semanais de seus principais produtos para realizar uma comparação entre o início e o fim da semana. Eles estão monitorando cinco produtos principais e querem inverter a ordem dos dados de vendas para analisar tendências de forma mais eficaz.\n\nEscreva um programa em C que receba um vetor de tamanho 5, representando as vendas de cinco produtos e inverta os valores do vetor. Esse processo ajudará a empresa a entender melhor as variações de vendas entre o início e o final da semana.\n\nExemplo:\n\nV = [4,9,10,8,6]\n\no vetor invertido é [6,8,10,9,4]",
+              "resolucaoFormato": "markdown",
+              "resolucao": "A cada troca, os índices das extremidades avançam em direção ao centro. O vetor é invertido no próprio lugar.\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    enum { TAMANHO = 5 };\n    int vendas[TAMANHO];\n\n    for (int i = 0; i < TAMANHO; i++) {\n        if (scanf(\"%d\", &vendas[i]) != 1) {\n            puts(\"Informe cinco valores inteiros.\");\n            return 1;\n        }\n    }\n\n    for (int esquerda = 0, direita = TAMANHO - 1;\n         esquerda < direita; esquerda++, direita--) {\n        int temporario = vendas[esquerda];\n        vendas[esquerda] = vendas[direita];\n        vendas[direita] = temporario;\n    }\n\n    printf(\"[\");\n    for (int i = 0; i < TAMANHO; i++) {\n        printf(\"%s%d\", i ? \", \" : \"\", vendas[i]);\n    }\n    puts(\"]\");\n    return 0;\n}\n```"
             },
             {
               "id": "alg2-lista-04-ex-03",
@@ -198,7 +206,9 @@
             {
               "id": "alg2-lista-05-ex-02",
               "titulo": "Exercício 02 · Traço de uma matriz quadrada",
-              "enunciado": "Escreva uma função em C que calcula o traço de uma matriz quadrada. (Traço da matriz: é usado em operações como cálculo de determinantes e em transformações lineares, pesquise!!).\n\nA matriz quadrada é uma matriz em que o número de linhas é igual ao número de colunas. O traço de uma matriz é a soma dos elementos presentes em sua diagonal principal, ou seja, os elementos cujos índices de linha e coluna são iguais."
+              "enunciado": "Escreva uma função em C que calcula o traço de uma matriz quadrada. (Traço da matriz: é usado em operações como cálculo de determinantes e em transformações lineares, pesquise!!).\n\nA matriz quadrada é uma matriz em que o número de linhas é igual ao número de colunas. O traço de uma matriz é a soma dos elementos presentes em sua diagonal principal, ou seja, os elementos cujos índices de linha e coluna são iguais.",
+              "resolucaoFormato": "markdown",
+              "resolucao": "Na diagonal principal, o índice da linha é igual ao da coluna. A função pressupõe uma matriz quadrada de ordem positiva.\n\n```c\nlong long traco(int ordem, const int matriz[ordem][ordem]) {\n    long long soma = 0;\n\n    for (int i = 0; i < ordem; i++) {\n        soma += matriz[i][i];\n    }\n\n    return soma;\n}\n```"
             },
             {
               "id": "alg2-lista-05-ex-03",
@@ -234,7 +244,9 @@
             {
               "id": "alg2-lista-06-ex-03",
               "titulo": "Exercício 03 · Busca de uma palavra no dicionário",
-              "enunciado": "Buscando uma palavra no dicionário.\n\nVocê está desenvolvendo um aplicativo de dicionário eletrônico e as palavras estão armazenadas de maneira ordenada. Para otimizar a busca de uma palavra, o algoritmo de busca deve ser eficiente.\n\nDada uma lista de palavras em ordem alfabética e uma palavra procurada, implemente um algoritmo de busca binária para encontrar se a palavra está presente no dicionário. Se estiver, retorne a posição da palavra na lista. Caso contrário, informe que a palavra não foi encontrada"
+              "enunciado": "Buscando uma palavra no dicionário.\n\nVocê está desenvolvendo um aplicativo de dicionário eletrônico e as palavras estão armazenadas de maneira ordenada. Para otimizar a busca de uma palavra, o algoritmo de busca deve ser eficiente.\n\nDada uma lista de palavras em ordem alfabética e uma palavra procurada, implemente um algoritmo de busca binária para encontrar se a palavra está presente no dicionário. Se estiver, retorne a posição da palavra na lista. Caso contrário, informe que a palavra não foi encontrada",
+              "resolucaoFormato": "markdown",
+              "resolucao": "A lista precisa estar em ordem crescente segundo o mesmo critério usado por `strcmp`. A posição começa em zero, e a função retorna -1 quando a palavra está ausente.\n\n```c\n#include <stdio.h>\n#include <string.h>\n\nint buscarPalavra(const char *const palavras[], int tamanho, const char *buscada) {\n    int inicio = 0;\n    int fim = tamanho - 1;\n\n    while (inicio <= fim) {\n        int meio = inicio + (fim - inicio) / 2;\n        int comparacao = strcmp(palavras[meio], buscada);\n\n        if (comparacao == 0) {\n            return meio;\n        }\n        if (comparacao < 0) {\n            inicio = meio + 1;\n        } else {\n            fim = meio - 1;\n        }\n    }\n\n    return -1;\n}\n\nint main(void) {\n    const char *const palavras[] = {\"abacate\", \"banana\", \"caju\", \"damasco\"};\n    char buscada[64];\n\n    printf(\"Palavra procurada: \");\n    if (scanf(\"%63s\", buscada) != 1) {\n        return 1;\n    }\n\n    int tamanho = sizeof palavras / sizeof palavras[0];\n    int posicao = buscarPalavra(palavras, tamanho, buscada);\n    if (posicao >= 0) {\n        printf(\"Índice: %d\\n\", posicao);\n    } else {\n        puts(\"Palavra não encontrada.\");\n    }\n    return 0;\n}\n```"
             }
           ]
         },
@@ -277,7 +289,9 @@
             {
               "id": "alg2-lista-09-ex-02",
               "titulo": "Exercício 02 · Conversão recursiva para binário",
-              "enunciado": "Escreva uma função recursiva que receba como parâmetro um número natural e apresente o seu correspondente binário."
+              "enunciado": "Escreva uma função recursiva que receba como parâmetro um número natural e apresente o seu correspondente binário.",
+              "resolucaoFormato": "markdown",
+              "resolucao": "A chamada recursiva processa os bits mais significativos primeiro. O resto da divisão por 2 é exibido na volta da recursão. O caso de entrada zero produz `0`.\n\n```c\n#include <stdio.h>\n\nvoid exibirBinario(unsigned int numero) {\n    if (numero >= 2) {\n        exibirBinario(numero / 2);\n    }\n    putchar('0' + numero % 2);\n}\n```"
             },
             {
               "id": "alg2-lista-09-ex-03",
@@ -308,7 +322,9 @@
             {
               "id": "alg2-lista-10-ex-01",
               "titulo": "Exercício 01 · Junção de dois arquivos ordenados",
-              "enunciado": "Utilize um editor de texto simples para criar dois arquivos de texto. Um arquivo apenas com números pares, e outro apenas com números ímpares. Coloque um número em cada linha do arquivo em ordem crescente.\n\nEscreva um programa que abra os dois arquivos e gere um terceiro arquivo com todos os números, em ordem crescente. Deve ser colocado um número em cada linha."
+              "enunciado": "Utilize um editor de texto simples para criar dois arquivos de texto. Um arquivo apenas com números pares, e outro apenas com números ímpares. Coloque um número em cada linha do arquivo em ordem crescente.\n\nEscreva um programa que abra os dois arquivos e gere um terceiro arquivo com todos os números, em ordem crescente. Deve ser colocado um número em cada linha.",
+              "resolucaoFormato": "markdown",
+              "resolucao": "Como os arquivos já estão ordenados, basta comparar os próximos valores e gravar o menor. Quando um arquivo termina, o programa copia os valores restantes do outro.\n\n```c\n#include <stdio.h>\n\nint lerNumero(FILE *arquivo, long long *numero) {\n    int resultado = fscanf(arquivo, \"%lld\", numero);\n    if (resultado == 1) {\n        return 1;\n    }\n    return resultado == EOF && feof(arquivo) && !ferror(arquivo) ? 0 : -1;\n}\n\nint main(void) {\n    FILE *pares = fopen(\"pares.txt\", \"r\");\n    FILE *impares = fopen(\"impares.txt\", \"r\");\n\n    if (!pares || !impares) {\n        if (pares) fclose(pares);\n        if (impares) fclose(impares);\n        fputs(\"Não foi possível abrir os arquivos de entrada.\\n\", stderr);\n        return 1;\n    }\n\n    FILE *saida = fopen(\"ordenados.txt\", \"w\");\n    if (!saida) {\n        fclose(pares);\n        fclose(impares);\n        fputs(\"Não foi possível criar o arquivo de saída.\\n\", stderr);\n        return 1;\n    }\n\n    long long par, impar;\n    int leuPar = lerNumero(pares, &par);\n    int leuImpar = lerNumero(impares, &impar);\n    int erro = 0;\n\n    while (leuPar >= 0 && leuImpar >= 0 && (leuPar || leuImpar)) {\n        if (leuPar && (!leuImpar || par <= impar)) {\n            if (fprintf(saida, \"%lld\\n\", par) < 0) {\n                erro = 1;\n                break;\n            }\n            leuPar = lerNumero(pares, &par);\n        } else {\n            if (fprintf(saida, \"%lld\\n\", impar) < 0) {\n                erro = 1;\n                break;\n            }\n            leuImpar = lerNumero(impares, &impar);\n        }\n    }\n\n    fclose(pares);\n    fclose(impares);\n    if (fclose(saida) == EOF || erro || leuPar < 0 || leuImpar < 0) {\n        fputs(\"Erro ao ler ou gravar os números.\\n\", stderr);\n        return 1;\n    }\n\n    puts(\"Arquivo ordenados.txt gerado.\");\n    return 0;\n}\n```"
             },
             {
               "id": "alg2-lista-10-ex-02",

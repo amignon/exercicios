@@ -126,3 +126,23 @@ small { font-weight: 400; }
   .top-link { font-size: .76rem; }
   .sidebar nav { grid-template-columns: 1fr; }
 }
+
+.rich-content { overflow-wrap: anywhere; line-height: 1.58; }
+.rich-content > :first-child { margin-top: 0; }
+.rich-content > :last-child { margin-bottom: 0; }
+.exercise-content > .rich-content { margin: .25rem 0 1rem; }
+.solution > .rich-content { margin-top: .85rem; }
+.rich-content p { white-space: pre-wrap; }
+.rich-content h1, .rich-content h2, .rich-content h3 { font-size: 1.15rem; }
+.rich-content h4, .rich-content h5, .rich-content h6 { font-size: 1rem; }
+.rich-content :not(pre) > code { padding: .1em .25em; border-radius: 4px; background: var(--paper); }
+.rich-content blockquote { margin-inline: 0; padding-left: .9rem; border-left: 3px solid var(--line); }
+.rich-content figure { margin-inline: 0; }
+.rich-content img { max-width: 100%; height: auto; vertical-align: middle; }
+.rich-content table { display: block; overflow-x: auto; border-collapse: collapse; }
+.rich-content :is(th, td) { padding: .42rem .65rem; border: 1px solid var(--line); text-align: left; }
+.rich-content th { background: var(--paper); }
+.rich-content > .code-panel { margin-block: .8rem; }
+.exercise-field { display: grid; gap: .5rem; min-width: 0; }
+.exercise-field select { width: auto; margin-left: .35rem; }
+.editor-preview { padding: .8rem; border: 1px solid var(--line); border-radius: 8px; }
