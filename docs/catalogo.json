@@ -1,0 +1,192 @@
+{
+  "versao": 1,
+  "disciplinas": [
+    {
+      "id": "algoritmos-1",
+      "nome": "Algoritmos e Programação I",
+      "topicos": [
+        {
+          "id": "condicionais",
+          "nome": "Estruturas condicionais",
+          "exercicios": [
+            {
+              "id": "faixa-frete",
+              "titulo": "Frete de uma livraria",
+              "enunciado": "Escreva uma função em Python que receba o valor de uma compra e retorne o frete. Compras abaixo de R$ 80 pagam R$ 15. Compras de R$ 80 até menos de R$ 150 pagam R$ 8. A partir de R$ 150, o frete é grátis. Considere valores de compra não negativos.",
+              "resolucao": "def calcular_frete(valor):\n    if valor < 80:\n        return 15\n    if valor < 150:\n        return 8\n    return 0"
+            },
+            {
+              "id": "faixa-pontuacao",
+              "titulo": "Classificação em um torneio",
+              "enunciado": "Leia uma pontuação inteira entre 0 e 100. Exiba «Iniciante» até 39, «Intermediário» de 40 a 74 e «Avançado» de 75 a 100. Para valores fora do intervalo, exiba «Pontuação inválida»."
+            }
+          ]
+        },
+        {
+          "id": "repeticao",
+          "nome": "Estruturas de repetição",
+          "exercicios": [
+            {
+              "id": "carga-caixas",
+              "titulo": "Peso das caixas",
+              "enunciado": "Leia sucessivamente o peso inteiro das caixas em quilogramas. Encerre a leitura ao receber um valor negativo ou quando o peso acumulado ultrapassar 500 kg. Informe o peso total e diga se o limite foi ultrapassado. Considere zero um peso válido. Resolva sem usar listas.",
+              "resolucao": "total = 0\nwhile total <= 500:\n    peso = int(input('Peso da caixa: '))\n    if peso < 0:\n        break\n    total += peso\n\nprint(f'Peso total: {total} kg')\nif total > 500:\n    print('Limite ultrapassado.')"
+            }
+          ]
+        },
+        {
+          "id": "funcoes-python",
+          "nome": "Funções",
+          "exercicios": [
+            {
+              "id": "bonus-livros",
+              "titulo": "Bônus por livros vendidos",
+              "enunciado": "Implemente em Python a função calcular_bonus(quantidade). O primeiro livro vendido rende R$ 10, o segundo R$ 12, o terceiro R$ 14 e assim por diante. A função deve retornar o bônus acumulado. Considere quantidade inteira não negativa.",
+              "resolucao": "def calcular_bonus(quantidade):\n    total = 0\n    for indice in range(quantidade):\n        total += 10 + 2 * indice\n    return total"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algoritmos-2",
+      "nome": "Algoritmos e Programação II",
+      "topicos": [
+        {
+          "id": "recursao-c",
+          "nome": "Recursão",
+          "exercicios": [
+            {
+              "id": "soma-digitos",
+              "titulo": "Soma dos dígitos de um código",
+              "enunciado": "Implemente em C a função recursiva somaDigitos que recebe um inteiro não negativo e retorna a soma dos seus dígitos. Por exemplo, somaDigitos(407) retorna 11. Use divisão inteira e resto, sem laços, vetores ou strings.",
+              "resolucao": "int somaDigitos(unsigned int numero) {\n    if (numero < 10) {\n        return (int) numero;\n    }\n    return (int) (numero % 10) + somaDigitos(numero / 10);\n}"
+            }
+          ]
+        },
+        {
+          "id": "structs-c",
+          "nome": "Structs",
+          "exercicios": [
+            {
+              "id": "busca-pecas",
+              "titulo": "Contagem de peças por código",
+              "enunciado": "Defina uma struct Peca com os campos codigo e peso. Depois, implemente em C uma função que receba um vetor de peças, seu tamanho e um código de busca. Retorne a quantidade de peças com aquele código."
+            }
+          ]
+        },
+        {
+          "id": "ponteiros-c",
+          "nome": "Ponteiros",
+          "exercicios": [
+            {
+              "id": "troca-estoque",
+              "titulo": "Troca de registros de estoque",
+              "enunciado": "Implemente em C uma função que receba por referência duas quantidades inteiras e troque seus valores. Escreva uma main que leia duas quantidades, chame a função e exiba os valores após a troca.",
+              "resolucao": "void trocar(int *a, int *b) {\n    int temporario = *a;\n    *a = *b;\n    *b = temporario;\n}\n\n/* Na main, use trocar(&primeiro, &segundo). */"
+            }
+          ]
+        },
+        {
+          "id": "ordenacao-c",
+          "nome": "Ordenação",
+          "exercicios": [
+            {
+              "id": "ordenar-tempos",
+              "titulo": "Ordenação do tempo de entrega",
+              "enunciado": "Implemente em C o Insertion Sort para ordenar, em ordem crescente, um vetor de tempos de entrega em minutos. Mostre o estado do vetor [35, 18, 42, 21] após cada iteração externa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "programacao-sistema-1",
+      "nome": "Programação de Sistema I",
+      "topicos": [
+        {
+          "id": "classes-java",
+          "nome": "Classes e encapsulamento",
+          "exercicios": [
+            {
+              "id": "estoque-java",
+              "titulo": "Cadastro de produto",
+              "enunciado": "Crie, em Java, uma classe Produto com nome e quantidade em estoque. Mantenha os atributos privados e implemente métodos para acrescentar e retirar unidades. Uma retirada só pode ocorrer se o valor solicitado for positivo e houver unidades suficientes.",
+              "resolucao": "Concentre a validação no método que retira unidades. Retorne false quando a quantidade for inválida ou superar o estoque e true após atualizar a quantidade. Valide também a quantidade inicial no construtor."
+            }
+          ]
+        },
+        {
+          "id": "associacoes-java",
+          "nome": "Associações",
+          "exercicios": [
+            {
+              "id": "academia-java",
+              "titulo": "Instrutor e aulas de academia",
+              "enunciado": "Modele em Java um instrutor que pode ministrar várias aulas. Cada aula tem um título, um horário e um único instrutor. Implemente uma operação que cadastre uma aula e associe os dois objetos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estrutura-dados",
+      "nome": "Estrutura de Dados",
+      "topicos": [
+        {
+          "id": "pilhas",
+          "nome": "Pilhas",
+          "exercicios": [
+            {
+              "id": "parenteses-validos",
+              "titulo": "Validação de parênteses",
+              "enunciado": "Escreva uma função que verifique se os parênteses de uma expressão estão balanceados. Ignore os demais caracteres. Por exemplo, «a+(b*c)» é válida e «a+b)» é inválida.",
+              "resolucao": "Percorra a expressão da esquerda para a direita. Empilhe cada abertura. Em um fechamento, retorne falso se a pilha estiver vazia. Caso contrário, desempilhe uma abertura. Ao final, retorne verdadeiro se a pilha estiver vazia."
+            }
+          ]
+        },
+        {
+          "id": "filas",
+          "nome": "Filas",
+          "exercicios": [
+            {
+              "id": "fila-suporte",
+              "titulo": "Fila de suporte técnico",
+              "enunciado": "Implemente uma fila de chamados com operações para inserir um chamado, atender o mais antigo e consultar o próximo atendimento. Defina o comportamento das duas últimas operações quando a fila estiver vazia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estrutura-dados-1",
+      "nome": "Estrutura de Dados I",
+      "topicos": [
+        {
+          "id": "listas-encadeadas",
+          "nome": "Listas encadeadas",
+          "exercicios": [
+            {
+              "id": "remover-produto",
+              "titulo": "Remoção em uma lista encadeada",
+              "enunciado": "Em uma lista simplesmente encadeada de produtos, implemente a remoção da primeira ocorrência de um código. A operação deve indicar se encontrou o produto. Considere lista vazia, remoção do primeiro nó e código ausente.",
+              "resolucao": "Se o primeiro nó contiver o código, atualize o início da lista. Nos demais nós, mantenha uma referência para o anterior. Quando encontrar o código, conecte o nó anterior ao sucessor do nó removido. Em C, libere o nó removido."
+            }
+          ]
+        },
+        {
+          "id": "arvores",
+          "nome": "Árvores de busca",
+          "exercicios": [
+            {
+              "id": "percurso-arvore",
+              "titulo": "Percurso em ordem",
+              "enunciado": "Crie uma função recursiva que percorra uma árvore binária de busca em ordem. Demonstre o resultado para a árvore obtida ao inserir 8, 3, 10, 1 e 6, nessa sequência.",
+              "resolucao": "Visite a subárvore esquerda, depois o nó atual, e finalmente a subárvore direita. Para a árvore do enunciado, o percurso produz 1, 3, 6, 8, 10."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

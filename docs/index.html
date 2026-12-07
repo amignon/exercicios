@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a90025">
+  <meta name="description" content="Catálogo de exercícios de programação organizado por disciplina e tópico.">
+  <title>Exercícios de Programação</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="catalogo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> Exercícios de Programação</a>
+    </div>
+  </header>
+  <main id="conteudo" class="wrap" tabindex="-1">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-content">
+        <h1 id="titulo">Exercícios de<br>programação</h1>
+        <p>Escolha uma disciplina e pratique por tópico. Consulte a sugestão de resolução quando ela estiver disponível.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>{</span><span>}</span></div>
+    </section>
+    <div class="workspace">
+      <aside class="sidebar" aria-labelledby="disciplinas-titulo">
+        <h2 id="disciplinas-titulo">Disciplinas</h2>
+        <nav id="disciplinas" aria-label="Disciplinas"></nav>
+      </aside>
+      <section class="collection" aria-labelledby="colecao-titulo">
+        <div class="search-wrap">
+          <label for="busca">Buscar em todas as disciplinas</label>
+          <div class="search-field"><span aria-hidden="true"></span><input type="search" id="busca" placeholder="Ex.: recursão, vetores, Java"></div>
+        </div>
+        <div id="colecao"></div>
+        <p id="aviso" class="sr-only" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap footer">Exercícios de Programação</footer>
+</body>
+</html>
