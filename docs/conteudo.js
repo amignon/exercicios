@@ -1,7 +1,7 @@
 import { elemento } from './modelo.js';
 import { formatarCodigo, formatarResolucao, separarResolucao } from './resolucao.js';
 
-const tags = new Set('a b blockquote br caption code dd del details div dl dt em figcaption figure h1 h2 h3 h4 h5 h6 hr i img kbd li mark ol p pre s samp small strong sub summary sup table tbody td th thead tr u ul var'.split(' '));
+const tags = new Set('a b blockquote br caption code dd del details div dl dt em figcaption figure h1 h2 h3 h4 h5 h6 hr i img kbd li mark ol p pre s samp small span strong sub summary sup table tbody td th thead tr u ul var'.split(' '));
 const descartadas = new Set('audio button embed form iframe input link math meta object script select style svg template textarea video'.split(' '));
 
 function urlSegura(valor, imagem = false, base = document.baseURI) {
@@ -30,6 +30,25 @@ function adicionarImagem(destino, origem, alt, opcoes) {
   destino.append(img);
 }
 
+const coresFormatadas = /^(?:#[\da-f]{3}(?:[\da-f]{1}|[\da-f]{3}|[\da-f]{5})?|[a-z]+|rgba?\([\d.%, /]+\))$/i;
+
+export function copiarEstiloFormatado(origem, destino) {
+  const estilo = origem.style;
+  if (!estilo) return;
+  for (const propriedade of ['color', 'backgroundColor']) {
+    const valor = estilo[propriedade];
+    if (valor && coresFormatadas.test(valor)) destino.style[propriedade] = valor;
+  }
+  const alinhamento = estilo.textAlign || origem.getAttribute('align');
+  if (['left', 'right', 'center', 'justify', 'start', 'end'].includes(alinhamento)) destino.style.textAlign = alinhamento;
+  if (['bold', '600', '700', '800', '900'].includes(estilo.fontWeight)) destino.style.fontWeight = estilo.fontWeight;
+  if (['italic', 'oblique'].includes(estilo.fontStyle)) destino.style.fontStyle = estilo.fontStyle;
+  const decoracao = estilo.textDecorationLine || estilo.textDecoration;
+  if (/^(?:underline|line-through)(?: (?:underline|line-through))?$/.test(decoracao ?? '')) {
+    destino.style.textDecorationLine = decoracao;
+  }
+}
+
 function html(destino, texto, opcoes) {
   const modelo = elemento('template');
   modelo.innerHTML = texto;
@@ -53,6 +72,7 @@ function html(destino, texto, opcoes) {
     }
     const seguro = tags.has(no.localName) ? elemento(no.localName) : pai;
     if (seguro !== pai) {
+      copiarEstiloFormatado(no, seguro);
       if (no.localName === 'a') {
         const href = urlSegura(no.getAttribute('href'));
         if (href) seguro.href = href;
