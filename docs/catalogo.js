@@ -1,4 +1,5 @@
 import { carregarCatalogo, elemento, normalizar } from './modelo.js';
+import { formatarResolucao } from './resolucao.js';
 
 const disciplinasNav = document.querySelector('#disciplinas');
 const colecao = document.querySelector('#colecao');
@@ -56,7 +57,7 @@ function cartao(exercicio, disciplina, topico, aberto, emBusca) {
   conteudo.append(elemento('p', exercicio.enunciado, 'statement'));
   if (exercicio.resolucao?.trim()) {
     const solucao = elemento('details', undefined, 'solution');
-    solucao.append(elemento('summary', 'Sugestão de resolução'), elemento('pre', exercicio.resolucao, 'solution-text'));
+    solucao.append(elemento('summary', 'Sugestão de resolução'), formatarResolucao(exercicio.resolucao));
     conteudo.append(solucao);
   }
   const caminho = endereco(disciplina, topico, exercicio);
