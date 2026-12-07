@@ -178,6 +178,17 @@ function blocosMarkdown(destino, texto, opcoes, nivel = 0) {
 
 export function formatarConteudo(texto, formato = 'texto', opcoes = {}) {
   const destino = elemento('div', undefined, 'rich-content');
+  if (formato === 'texto') {
+    const marcador = /^\s*:::(markdown|html)[ \t]*\r?\n/.exec(texto);
+    if (marcador) {
+      formato = marcador[1];
+      texto = texto.slice(marcador[0].length);
+    } else if (/^\s*<(?:p|div|h[1-6]|ul|ol|figure|img|pre|table|blockquote|strong|em)(?=[\s/>])/i.test(texto)) {
+      formato = 'html';
+    } else if (/^ {0,3}(?:#{1,6}[ \t]|\x60{3})|!?\[[^\]\n]+\]\([^\n)]+\)|\*\*[^*\n]+\*\*/m.test(texto)) {
+      formato = 'markdown';
+    }
+  }
   if (formato === 'html') html(destino, texto, opcoes);
   else if (formato === 'markdown') {
     for (const bloco of separarResolucao(texto, false)) {
