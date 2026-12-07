@@ -53,6 +53,276 @@
       "nome": "Algoritmos e Programação II",
       "topicos": [
         {
+          "id": "alg2-lista-01",
+          "nome": "Lista 01 · Introdução à programação em C",
+          "exercicios": [
+            {
+              "id": "alg2-lista-01-ex-01",
+              "titulo": "Exercício 01 · Celsius para Fahrenheit",
+              "enunciado": "Escreva um programa que converta uma temperatura de Celsius para Fahrenheit.\n\nUse a fórmula F = (9/5) × C + 32."
+            },
+            {
+              "id": "alg2-lista-01-ex-02",
+              "titulo": "Exercício 02 · Área da superfície de uma esfera",
+              "enunciado": "Escreva um programa para calcular a área da superfície de uma esfera. Seu programa deve declarar uma constante Pi de valor 3.141592.\n\nUse a fórmula A = 4 × Pi × r², em que r é o raio da esfera."
+            },
+            {
+              "id": "alg2-lista-01-ex-03",
+              "titulo": "Exercício 03 · Digitalização do acervo de uma biblioteca",
+              "enunciado": "Uma biblioteca está digitalizando seu acervo e precisa de um sistema para registrar os livros. O sistema deve coletar o título do livro, o número de páginas e o ano de publicação. Deve então calcular o número total de caracteres no título, dobrar o número de páginas e ajustar o ano de publicação multiplicando-o por 2.\n\nEntrada:\n         Título do Livro (string)\n         Número de Páginas (unsigned int)\n         Ano de Publicação (inteiro)\n\nSaída:\n         Título Completo\n         Número Total de Caracteres no Título\n         Número de Páginas Dobrado\n         Ano de Publicação Ajustado\n\nObservação: Dobre o número de páginas usando deslocamento de bits."
+            },
+            {
+              "id": "alg2-lista-01-ex-04",
+              "titulo": "Exercício 04 · Produção diária de uma linha de montagem",
+              "enunciado": "Uma fábrica precisa calcular a produção diária de uma linha de montagem. Cada linha tem um nome, o número de itens produzidos por hora e o número de horas trabalhadas no dia. O sistema deve calcular a produção total do dia, triplicar a produção usando deslocamento de bits e mostrar\n1 se a linha for produtiva ou 0, caso contrário. A linha é classificada como produtiva se os itens\nproduzidos forem superior a 1000.\n\nEntrada:\n         Nome da Linha de Montagem (string)\n         Itens Produzidos por Hora (unsigned int)\n         Número de Horas Trabalhadas (unsigned int)\n\nSaída:\n         Nome da Linha Produção\n         Total do Dia (triplicada)\n         Itens Produzidos por Hora\n\nObservação: Calcule a produção total multiplicando os itens produzidos por hora pelo número de horas trabalhadas."
+            }
+          ]
+        },
+        {
+          "id": "alg2-lista-02",
+          "nome": "Lista 02 · Estruturas de controle",
+          "exercicios": [
+            {
+              "id": "alg2-lista-02-ex-01",
+              "titulo": "Exercício 01 · Aprovação por nota e frequência",
+              "enunciado": "Escreva um programa que solicite ao aluno sua média (de 0.0 a 10.0) e a sua porcentagem de frequência (de 0 a 100%). O seu programa deve apresentar o resultado do aluno de acordo com as seguintes regras:\n\n   Se a frequência foi menor que 75%, o aluno está REPROVADO, não importa a nota que ele\n   tirou.\n   Se a frequência foi maior ou igual a 75% e a sua média foi maior ou igual a 6.0, ele está\n   APROVADO.\n   Se a frequência foi maior ou igual a 75% mas a sua média foi menor que 6.0, ele está DE\n   EXAME.\n   O seu programa deve realizar a validação dos dados informados pelo usuário não permitindo\n   que sejam lidos valores fora da faixa permitida para cada campo."
+            },
+            {
+              "id": "alg2-lista-02-ex-02",
+              "titulo": "Exercício 02 · Existência de um triângulo",
+              "enunciado": "Um triângulo possui 3 lados com tamanhos a, b e c. Para que um triângulo exista, um lado deve ser menor que a soma dos outros dois, ou seja, as seguintes condições devem ser satisfeitas:\n\n   a<b+c\n   b<a+c\n   c<a+b\n\nDesenvolva um programa que:\n\n   Solicite que o usuário digite os tamanhos dos lados do triângulo (a, b e c).\n   Verifique se existe um triângulo com estes lados.\n   Apresente na tela o resultado."
+            },
+            {
+              "id": "alg2-lista-02-ex-03",
+              "titulo": "Exercício 03 · Desconto por faixa de compra",
+              "enunciado": "Desenvolva um programa que:\n\n   Solicite ao usuário o valor total de uma compra.\n   Calcule o desconto com base nas seguintes regras:\n       Se o valor for menor que R$100,00, o desconto é de 5%.\n       Se o valor for entre R$100,00 e R$300,00, o desconto é de 10%.\n       Se o valor for maior que R$300,00, o desconto é de 15%.\n   Exiba o valor final após o desconto.\n   Pergunte ao usuário se ele deseja fazer outro cálculo (use um loop do...while para repetir o\n   processo até que o usuário escolha sair)."
+            },
+            {
+              "id": "alg2-lista-02-ex-04",
+              "titulo": "Exercício 04 · Fatorial com laço for",
+              "enunciado": "Desenvolva um programa que:\n\n   Solicite ao usuário que insira um número inteiro positivo.\n   Valide a entrada para garantir que o número seja positivo.\n   Calcule o fatorial do número utilizando um loop for.\n   Exiba o resultado do cálculo."
+            },
+            {
+              "id": "alg2-lista-02-ex-05",
+              "titulo": "Exercício 05 · Simulação de caixa eletrônico",
+              "enunciado": "Simulação de Caixa Eletrônico.\n\nDesenvolva um programa que:\n\n   Solicite ao usuário que insira o valor que deseja sacar (entre R$10 e R$1000, múltiplos de 10).\n   Verifique se o valor inserido é válido.\n   Calcule e exiba a quantidade de notas necessárias para sacar o valor, usando as notas\n   disponíveis de R$ 100, R$ 50, R$ 20, e R$ 10. Sempre utilize as notas de maior valor.\n   Pergunte ao usuário se ele deseja realizar outra operação, repetindo o processo até que ele\n   escolha sair."
+            },
+            {
+              "id": "alg2-lista-02-ex-06",
+              "titulo": "Exercício 06 · Jogo de adivinhação com uma tentativa",
+              "enunciado": "Desenvolva um programa que:\n\n   Sorteie um número inteiro no intervalo de 1 a 100 (incluindo os valores 1 e 100).\n   Solicite que o usuário tente adivinhar o número sorteado, digitando o seu palpite. Se o usuário\n   entrar um valor inválido - menor que 1 ou maior que 100 - o programa deverá refazer a\n   solicitação até que o usuário entre um valor válido.\n   Verifique se o palpite do usuário está correto:\n      Se estiver correto, o programa deverá imprimir na tela “Parabéns!!! Você acertou!”\n      Se o palpite for menor que o número sorteado, deverá imprimir “Você chutou muito baixo!\n      O valor correto é xx.” (onde xx é o número sorteado).\n      Se o palpite for maior que o número sorteado, deverá imprimir “Você chutou muito alto! O\n      valor correto é xx.” (onde xx é o número sorteado)."
+            },
+            {
+              "id": "alg2-lista-02-ex-07",
+              "titulo": "Exercício 07 · Jogo de adivinhação com contador",
+              "enunciado": "Desenvolva um programa semelhante ao Exercício 06 desta lista, só que com as seguintes diferenças:\n\n   Se o palpite do usuário estiver incorreto, o programa deverá imprimir a dica (“você chutou\n   muito baixo” ou “você chutou muito alto”) sem mostrar o valor sorteado, incrementar o\n   número de tentativas e dar uma nova chance até que ele consiga acertar o número sorteado.\n   Quando o usuário conseguir acertar o número sorteado, o programa deverá apresentar a\n   mensagem de parabéns e mostrar o número de tentativas feitas pelo usuário até acertar o\n   número."
+            },
+            {
+              "id": "alg2-lista-02-ex-08",
+              "titulo": "Exercício 08 · Jogo de adivinhação com até cinco tentativas",
+              "enunciado": "Desenvolva um programa semelhante ao Exercício 07 desta lista, só que com a seguinte diferença:\n\n   Caso o usuário não consiga acertar o número sorteado após a 5ª tentativa, o programa deverá\n   mostrar a mensagem “você excedeu o número máximo de tentativas” e mostrar qual era o\n   número sorteado."
+            }
+          ]
+        },
+        {
+          "id": "alg2-lista-03",
+          "nome": "Lista 03 · Funções",
+          "exercicios": [
+            {
+              "id": "alg2-lista-03-ex-01",
+              "titulo": "Exercício 01 · Conversão de Fahrenheit para Celsius",
+              "enunciado": "Você foi contratado por um jornal meteorológico para desenvolver uma ferramenta que ajuda os jornalistas a converter temperaturas de graus Fahrenheit para graus Celsius. Isso é essencial porque a maioria das fontes meteorológicas internacionais utiliza Fahrenheit, enquanto o público que assiste o jornal está mais acostumado a ver as temperaturas em Celsius.\n\nEscreva uma função em C chamada converterParaCelsius que deverá receber uma temperatura em graus Fahrenheit como entrada e deve retornar a temperatura equivalente em graus Celsius. A função deve utilizar a fórmula de conversão: C = (5/9) × (F − 32)\n\nImplemente na função principal uma lógica para permitir que o usuário insira várias temperaturas em Fahrenheit e veja suas equivalentes em Celsius. O programa deve continuar solicitando entradas até que o usuário decida sair."
+            },
+            {
+              "id": "alg2-lista-03-ex-02",
+              "titulo": "Exercício 02 · Função para calcular a área de uma esfera",
+              "enunciado": "Um funcionário está trabalhando em um projeto de engenharia no qual é necessário calcular a área de esferas de diferentes tamanhos para determinar a quantidade de material necessário para revesti-las. Este cálculo é essencial para garantir a precisão do projeto e evitar desperdícios.\n\nEscreva uma função em C chamada calcularAreaEsfera que receba o raio de uma esfera como entrada e retorne a área correspondente como um valor em ponto flutuante. A função deve usar a fórmula A = 4 × π × r², em que A é a área, r é o raio da esfera e π é uma constante matemática.\n\nA constante 𝜋 deve ser definida usando a biblioteca <math.h> . Implemente na função principal uma lógica que solicite ao usuário o raio de uma esfera, utilize a função para calcular a área, e exiba o resultado. O programa deve permitir que o usuário faça diversos cálculos para diferentes raios, até decidir encerrar."
+            },
+            {
+              "id": "alg2-lista-03-ex-03",
+              "titulo": "Exercício 03 · Diferença entre dois horários",
+              "enunciado": "Imagine que você é um desenvolvedor de software que trabalha em uma aplicação para uma agência de viagens. Parte do seu trabalho é criar uma ferramenta que ajude os clientes a calcularem o tempo de deslocamento entre diferentes horários de saída e chegada de voos ou trens. Para ajudar a agência a fornecer informações precisas sobre os tempos de viagem, você deve desenvolver um programa que calcula a diferença entre dois horários fornecidos pelo usuário.\n\nEscreva um programa em C que solicite dois horários ao usuário (no formato de 24 horas) e mostre a diferença em minutos entre os horários informados. Esta ferramenta é essencial para o planejamento eficiente de conexões e agendamento de viagens.\n\nPara resolver este problema, crie e use as seguintes funções:\n\n   minutos() : recebe hora e minuto como parâmetros e retorna o equivalente em minutos. Esta\n   função é útil para converter horários em uma base comum para facilitar a comparação.\n   diferenca( ): recebe dois tempos em minutos (calculados pela função minutos()) e retorna a\n   diferença entre esses dois tempos, em minutos.\n   Exemplo de uso: Se o usuário informar os horários 2:30 e 1:40, o programa deverá calcular e\n   exibir que a diferença é de 50 minutos.\n\nDica: procure usar o comando scanf formatando a entrada do usuário, ou seja, o usuário deve digitar dois números separados por dois pontos (:), scanf(\"%d:%d\", &hr, &min);"
+            },
+            {
+              "id": "alg2-lista-03-ex-04",
+              "titulo": "Exercício 04 · Caixa eletrônico com passagem por referência",
+              "enunciado": "Desenvolva um programa em C que simule as operações de um caixa eletrônico. O programa deve permitir que o usuário faça saques, depósitos e verifique seu saldo. A cada operação, o programa deverá validar a entrada e fornecer um recibo detalhado.\n\nRequisitos\n\n   use uma variável para armazenar o saldo atual do usuário.\n   use funções separadas para cada operação: void sacar(double *saldo) , void\n   depositar(double *saldo) .\n\n   Para a função de saque, certifique-se de que o usuário não consiga sacar mais do que o saldo\n   disponível. Faça uso de uma estrutura de repetição para permitir que o usuário continue\n   fazendo operações até que escolha sair. Utilize estruturas de decisão para validar as\n   operações e fornecer feedback ao usuário.\n\nNote que as funções sacar e depositar usam passagem de parâmetros por referência."
+            }
+          ]
+        },
+        {
+          "id": "alg2-lista-04",
+          "nome": "Lista 04 · Vetores",
+          "exercicios": [
+            {
+              "id": "alg2-lista-04-ex-01",
+              "titulo": "Exercício 01 · Temperaturas em ordem crescente",
+              "enunciado": "Uma estação meteorológica está monitorando as temperaturas diárias de uma cidade ao longo de uma semana para identificar tendências de aquecimento ou resfriamento. O objetivo é analisar se as temperaturas registradas ao longo dos dias estão em ordem crescente, indicando um aumento constante na temperatura, o que pode ser útil para prever padrões climáticos ou ajustar previsões.\n\nEscreva uma função em C que recebe um vetor de temperaturas inteiras registradas ao longo de vários dias e verifica se as temperaturas estão em ordem crescente. A função retorna true se estiver em ordem crescente e false , caso contrário.\n\nNo programa principal, solicitar ao usuário que informe quantos dias serão registrados e os valores para cada um dos dias. Ao final, o programa deve imprimir uma mensagem indicando se as temperaturas estão ou não em ordem crescente."
+            },
+            {
+              "id": "alg2-lista-04-ex-02",
+              "titulo": "Exercício 02 · Inversão de um vetor de vendas",
+              "enunciado": "Uma empresa de análise de mercado deseja reorganizar os dados de vendas semanais de seus principais produtos para realizar uma comparação entre o início e o fim da semana. Eles estão monitorando cinco produtos principais e querem inverter a ordem dos dados de vendas para analisar tendências de forma mais eficaz.\n\nEscreva um programa em C que receba um vetor de tamanho 5, representando as vendas de cinco produtos e inverta os valores do vetor. Esse processo ajudará a empresa a entender melhor as variações de vendas entre o início e o final da semana.\n\nExemplo:\n\nV = [4,9,10,8,6]\n\no vetor invertido é [6,8,10,9,4]"
+            },
+            {
+              "id": "alg2-lista-04-ex-03",
+              "titulo": "Exercício 03 · Interseção de vetores",
+              "enunciado": "Uma empresa de marketing possui duas listas de clientes: uma lista de clientes que compraram um produto específico no último mês e outra lista de clientes que participaram de uma promoção recente. Para otimizar campanhas futuras e entender melhor o comportamento de seus clientes, a empresa deseja identificar quais clientes aparecem em ambas as listas.\n\nEscreva uma função em C que recebe dois vetores de inteiros (representando os identificadores únicos dos clientes) e imprime os valores referentes à intersecção entre os vetores, ou seja, os elementos que estão presentes em ambos os vetores. No programa principal, ler os dois vetores e chamar a função criada.\n\nExemplo:\nA[] = {7, 2, 5, 8, 4}\nB[] = {4, 2, 9, 5}\n\nA ∩ B = {2, 5, 4}\nA[] = {3, 9, 11}\nB[] = {2, 6, 1}\n\nA ∩ B = {}"
+            },
+            {
+              "id": "alg2-lista-04-ex-04",
+              "titulo": "Exercício 04 · Diferença entre vetores",
+              "enunciado": "Repita o Exercício 03 desta lista, agora deve ser impresso os elementos que estão em A[] mas não estão em B[], ou seja, a diferença de A – B, por exemplo:\nA[] = {7, 2, 5, 8, 4}\nB[] = {4, 2, 9, 5}\n\nA − B = {7, 8}\nA[] = {3, 9, 11}\nB[] = {2, 6, 1}\n\nA − B = {3, 9, 11}"
+            },
+            {
+              "id": "alg2-lista-04-ex-05",
+              "titulo": "Exercício 05 · União de vetores",
+              "enunciado": "Escreva uma função que recebe dois vetores inteiros A[] e B[] , em seguida, a sua função imprime a UNIÃO entre os vetores, ou seja, os elementos do vetor A mais os elementos do vetor B, desconsiderando os números repetidos de A em B . Os vetores dados não possuem valores duplicados e não estão ordenados.\n\nExemplo:\nA[] = {7, 2, 5, 8, 4}\nB[] = {4, 2, 9, 5}\n\nA ∪ B = {7, 2, 5, 8, 4, 9}\nA[] = {3, 9, 11}\nB[] = {2, 6, 1}\n\nA ∪ B = {3, 9, 11, 2, 6, 1}"
+            },
+            {
+              "id": "alg2-lista-04-ex-06",
+              "titulo": "Exercício 06 · Média e recuperação da turma",
+              "enunciado": "Uma escola deseja criar um sistema de avaliação que calcule a média das notas de um grupo de estudantes e determine quais estudantes precisam de recuperação.\n\nA média mínima para aprovação é 7.0. Se a média for menor que 7.0, o estudante está de recuperação.\n\nEscreva um programa em C que:\n\n   Peça ao usuário para inserir o número de estudantes.\n   Use um vetor para armazenar as notas finais de cada estudante.\n   Crie uma função calcularMediaTurma que recebe o vetor de notas e o número de\n   estudantes e retorna a média das notas da turma.\n   Crie uma função imprimirResultados que recebe o vetor de notas e o número de\n   estudantes, e imprime quais estudantes estão de recuperação e quais estão aprovados."
+            }
+          ]
+        },
+        {
+          "id": "alg2-lista-05",
+          "nome": "Lista 05 · Matrizes",
+          "exercicios": [
+            {
+              "id": "alg2-lista-05-ex-01",
+              "titulo": "Exercício 01 · Geração de matriz e busca do maior elemento",
+              "enunciado": "Escreva programa em C que implemente:\n\n   Uma função verificaMaior(linhas, colunas, matriz) que recebe como parâmetro uma matriz\n   de números inteiros e devolve o maior elemento encontrado na matriz.\n   Uma função criaMatriz (linhas, colunas, matriz) que preenche a matriz com números\n   inteiros aleatórios (1 a 100).\n   main() : a função pede ao usuário que digite os valores para definir as dimensões da matriz, ou seja,\n   linhas e colunas da matriz. Na sequência, chama as funções criaMatriz e verificaMaior e, por\n   último imprime a matriz gerada."
+            },
+            {
+              "id": "alg2-lista-05-ex-02",
+              "titulo": "Exercício 02 · Traço de uma matriz quadrada",
+              "enunciado": "Escreva uma função em C que calcula o traço de uma matriz quadrada. (Traço da matriz: é usado em operações como cálculo de determinantes e em transformações lineares, pesquise!!).\n\nA matriz quadrada é uma matriz em que o número de linhas é igual ao número de colunas. O traço de uma matriz é a soma dos elementos presentes em sua diagonal principal, ou seja, os elementos cujos índices de linha e coluna são iguais."
+            },
+            {
+              "id": "alg2-lista-05-ex-03",
+              "titulo": "Exercício 03 · Soma da diagonal secundária",
+              "enunciado": "Quando a matriz é quadrada, nela podemos perceber a presença de uma diagonal secundária e uma diagonal principal. Escreva uma função que recebe uma matriz quadrada e devolve a soma dos valores da diagonal secundária."
+            },
+            {
+              "id": "alg2-lista-05-ex-04",
+              "titulo": "Exercício 04 · Verificação de matriz diagonal",
+              "enunciado": "Para que uma matriz tenha diagonal ela deverá ser uma matriz quadrada, ou seja, N = M .\nUma matriz diagonal é uma matriz quadrada onde os elementos que não pertencem à diagonal principal são obrigatoriamente iguais a zero. Observação: isso não impede que os elementos que pertencem à diagonal principal sejam iguais a zero, ou seja, uma matriz onde todos os seus elementos são iguais a zero é uma matriz diagonal.\nEscreva uma função em C que receba uma matriz e verifica se a matriz é uma matriz diagonal.\nObservação: sua função deve retornar true caso seja uma matriz diagonal e false caso contrário."
+            },
+            {
+              "id": "alg2-lista-05-ex-05",
+              "titulo": "Exercício 05 · Transposição de uma matriz",
+              "enunciado": "Dada uma matriz A, a transposta dessa matriz tem como linhas as colunas de A.\n\nExemplo:\n\nA  = [[ 0, 6], [-1, 2], [5, 0]]\nAt = [[0, -1, 5], [6, 2, 0]]\n\nEscreva uma função com a assinatura abaixo que devolva em At a transposta de A.\n\nvoid transposta(int lin, int col, int A[lin][col], int At[col][lin])"
+            }
+          ]
+        },
+        {
+          "id": "alg2-lista-06",
+          "nome": "Lista 06 · Busca linear e busca binária",
+          "exercicios": [
+            {
+              "id": "alg2-lista-06-ex-01",
+              "titulo": "Exercício 01 · Busca linear da primeira ocorrência",
+              "enunciado": "a) Defina uma função com a seguinte assinatura:\n\nint buscaLinear(int vetor[], int tamanho, int valor)\n\nonde v é um vetor de inteiros, n é o número de elementos neste vetor e e é um número que queremos buscar neste vetor. A função deve retornar o índice onde o elemento e pode ser encontrado no vetor v. Caso o elemento não esteja presente no vetor, a função deve retornar -1. Se o elemento aparecer mais de uma vez no vetor, a função deve retornar o índice da primeira ocorrência.\n\nImplemente usando o algoritmo da BUSCA LINEAR.\n\nb) Desenvolva um programa que:\n\n   gere de forma pseudo-aleatória um vetor com 10 elementos inteiros com valores na faixa de 1\n   a 100;\n   a seguir, utilize a função buscaLinear para buscar os valores 10, 15, 60, 65 e 90, mostrando as\n   posições em que foram encontrados no vetor.\n\nc) insira na função de busca um contador para demonstrar quantas vezes a instrução rodou."
+            },
+            {
+              "id": "alg2-lista-06-ex-02",
+              "titulo": "Exercício 02 · Busca binária da primeira ocorrência",
+              "enunciado": "a) Defina uma função com a seguinte assinatura:\n\nint buscaBinaria(int vetor[], int tamanho, int valor)\n\nonde v é um vetor de inteiros, n é o número de elementos neste vetor e e é um número que queremos buscar neste vetor. A função deve retornar o índice onde o elemento e pode ser encontrado no vetor v. Caso o elemento não esteja presente no vetor, a função deve retornar -1. Se o elemento aparecer mais de uma vez no vetor, a função deve retornar o índice da primeira ocorrência.\n\nImplemente utilizando o algoritmo da BUSCA BINÁRIA.\n\nb) Desenvolva um programa que:\n\n   gere de forma pseudo-aleatória um vetor ordenado com 10 elementos inteiros com valores na\n   faixa de 1 a 100;\n   a seguir, utilize a função buscaBinaria para buscar os valores 10, 15, 60, 65 e 90, mostrando as\n   posições em que foram encontrados no vetor.\n\nc) insira na função de busca um contador para demonstrar quantas vezes a instrução rodou."
+            },
+            {
+              "id": "alg2-lista-06-ex-03",
+              "titulo": "Exercício 03 · Busca de uma palavra no dicionário",
+              "enunciado": "Buscando uma palavra no dicionário.\n\nVocê está desenvolvendo um aplicativo de dicionário eletrônico e as palavras estão armazenadas de maneira ordenada. Para otimizar a busca de uma palavra, o algoritmo de busca deve ser eficiente.\n\nDada uma lista de palavras em ordem alfabética e uma palavra procurada, implemente um algoritmo de busca binária para encontrar se a palavra está presente no dicionário. Se estiver, retorne a posição da palavra na lista. Caso contrário, informe que a palavra não foi encontrada"
+            }
+          ]
+        },
+        {
+          "id": "alg2-lista-07",
+          "nome": "Lista 07 · Ordenação de vetores",
+          "exercicios": [
+            {
+              "id": "alg2-lista-07-ex-01",
+              "titulo": "Exercício 01 · Comparação do tempo de Bubble Sort, Selection Sort e Insertion Sort",
+              "enunciado": "Escreva um programa em linguagem C para comparar o tempo de execução dos algoritmos Bubble Sort, Selection Sort e Insertion Sort.\n\nO programa deverá:\n\n1. Gerar um vetor de 100.000 números inteiros pseudoaleatórios entre 0 e 99.999, utilizando as\n   funções rand() e srand() .\n2. Copiar os valores gerados para três vetores, de modo que os algoritmos recebam exatamente\n   a mesma sequência de números.\n3. Implementar cada algoritmo em uma função, ordenando os valores em ordem crescente.\n4. Medir e apresentar o tempo de execução de cada algoritmo, em milissegundos, utilizando a\n   função clock() , da biblioteca <time.h> .\n5. Considerar na medição somente a ordenação. A geração, a cópia e a impressão dos dados\n   deverão ficar fora do intervalo medido.\n\nAo final, apresente o tempo de execução de cada um dos algoritmos.\n\nFunções que serão utilizadas\n\n   srand(semente) , da biblioteca <stdlib.h> , inicializa o gerador de números\n   pseudoaleatórios. Uma mesma semente produz a mesma sequência na mesma\n   implementação. Utilize srand((unsigned int)time(NULL)) uma única vez, antes de gerar\n   os valores, para obter sequências que normalmente variam entre execuções. Execuções\n   iniciadas no mesmo segundo podem produzir sequências iguais.\n   rand() , da biblioteca <stdlib.h> , retorna um número inteiro pseudoaleatório entre 0 e\n   RAND_MAX . A expressão rand() % 100000 limita o resultado ao intervalo de 0 a 99999 ,\n   suficiente para este exercício.\n   clock() , da biblioteca <time.h> , permite medir o tempo de CPU utilizado pelo programa.\n   Registre seu valor antes e depois da ordenação. Divida a diferença por CLOCKS_PER_SEC para\n   obter segundos e multiplique por 1000.0 para obter milissegundos.\n\n    clock_t inicio, fim;\n    inicio = clock();\n    // chamada da função que está sendo avaliada\n    fim = clock();\n    double tempo = ((double)(fim - inicio) / CLOCKS_PER_SEC) * 1000.0;"
+            }
+          ]
+        },
+        {
+          "id": "alg2-lista-08",
+          "nome": "Lista 08 · Structs",
+          "exercicios": [
+            {
+              "id": "alg2-lista-08-ex-01",
+              "titulo": "Exercício 01 · Cadastro e filtro de filmes",
+              "enunciado": "Escreva um programa que crie uma struct Filme com título, gênero, ano e duração (em minutos). O seu programa deve realizar a leitura dos dados de 5 filmes e apresentar os dados dos filmes que têm mais de 2h de duração."
+            },
+            {
+              "id": "alg2-lista-08-ex-02",
+              "titulo": "Exercício 02 · Ordenação de pacientes por gravidade",
+              "enunciado": "Um hospital precisa organizar uma fila de atendimento priorizando pacientes pela gravidade do caso. Cada paciente é identificado com um código, nome, idade e um índice de gravidade de 0 a\n100 (quanto maior, mais urgente o caso). A administração deseja visualizar os 10 pacientes mais\ngraves ordenados por gravidade (do mais grave para o menos grave).\n\nEscreva um programa que:\n\n   Crie uma estrutura Paciente com os campos código, nome, idade e índice de gravidade;\n   Armazene 10 pacientes em um vetor de pacientes;\n   Ordene os pacientes por gravidade decrescente usando Insertion Sort .\n   Após a ordenação, exiba os 5 casos mais urgentes com: código, nome, idade, gravidade.\n\nDados de exemplo:\n\n      Paciente pacientes[10] = {\n           {101, \"Ana Paula\",         45, 85},\n           {102, \"Carlos Eduardo\",    60, 92},\n           {103, \"Fernanda Lima\",     33, 76},\n           {104, \"João Marcos\",       70, 98},\n           {105, \"Luciana Alves\",     55, 88},\n           {106, \"Bruno Rocha\",       40, 69},\n           {107, \"Marta Silva\",       28, 58},\n           {108, \"Rafael Tavares\",    38, 73},\n           {109, \"Juliana Costa\",     49, 91},\n           {110, \"Roberto Teixeira\", 65, 94}\n      };"
+            }
+          ]
+        },
+        {
+          "id": "alg2-lista-09",
+          "nome": "Lista 09 · Recursão",
+          "exercicios": [
+            {
+              "id": "alg2-lista-09-ex-01",
+              "titulo": "Exercício 01 · Potência com recursão",
+              "enunciado": "Escreva uma função recursiva para calcular a potencia a^n, supondo que tanto a quanto n sejam números inteiros positivos."
+            },
+            {
+              "id": "alg2-lista-09-ex-02",
+              "titulo": "Exercício 02 · Conversão recursiva para binário",
+              "enunciado": "Escreva uma função recursiva que receba como parâmetro um número natural e apresente o seu correspondente binário."
+            },
+            {
+              "id": "alg2-lista-09-ex-03",
+              "titulo": "Exercício 03 · Máximo divisor comum recursivo",
+              "enunciado": "A função abaixo calcula o máximo divisor comum dos inteiros positivos m e n . Escreva uma função recursiva.\n\n    public static int mdc(int m, int n) {\n       int r;\n       do {\n         r = m % n;\n         m = n;\n         n = r;\n         } while(r != 0);\n         return m;\n     }"
+            },
+            {
+              "id": "alg2-lista-09-ex-04",
+              "titulo": "Exercício 04 · Multiplicação com recursão",
+              "enunciado": "Escreva uma função recursiva que calcule o produto a × b, em que a e b são inteiros maiores que zero. Considere que o produto pode ser definido como a somado a si mesmo b vezes.\n\nUse a seguinte definição recursiva:\n\n• a × b = a, se b = 1.\n• a × b = a × (b − 1) + a, se b > 1."
+            },
+            {
+              "id": "alg2-lista-09-ex-05",
+              "titulo": "Exercício 05 · Operações recursivas em vetores",
+              "enunciado": "Dado um vetor de números inteiros positivos, implemente funções recursivas para:\n   a. Fazer a busca linear de um elemento no vetor.\n   b. Encontrar o menor elemento no vetor.\n   c. Fazer a soma dos elementos no vetor.\n   d. Calcular a média aritmética dos elementos no vetor."
+            },
+            {
+              "id": "alg2-lista-09-ex-06",
+              "titulo": "Exercício 06 · Verificação recursiva de palíndromo",
+              "enunciado": "Escreva uma função recursiva bool is_palindrome(char str[]) que recebe uma string e retorna true se a string informada é um palíndromo ou false caso contrário.\n\nA verificação do palíndromo deve ser feita, obrigatoriamente, de forma recursiva.\n\nO código pode assumir que a string passada como argumento não tem acentos, sinais de pontuação e outros símbolos/caracteres especiais. Assim, \"Olá, galo!\" não precisa ser considerada palíndromo pelo seu código, mas \"Ola galo\", sim."
+            }
+          ]
+        },
+        {
+          "id": "alg2-lista-10",
+          "nome": "Lista 10 · Arquivos",
+          "exercicios": [
+            {
+              "id": "alg2-lista-10-ex-01",
+              "titulo": "Exercício 01 · Junção de dois arquivos ordenados",
+              "enunciado": "Utilize um editor de texto simples para criar dois arquivos de texto. Um arquivo apenas com números pares, e outro apenas com números ímpares. Coloque um número em cada linha do arquivo em ordem crescente.\n\nEscreva um programa que abra os dois arquivos e gere um terceiro arquivo com todos os números, em ordem crescente. Deve ser colocado um número em cada linha."
+            },
+            {
+              "id": "alg2-lista-10-ex-02",
+              "titulo": "Exercício 02 · Validação de endereços IP em arquivo",
+              "enunciado": "Escreva um programa que leia um arquivo de texto contendo uma lista de endereços IP e gere dois outros arquivos, um arquivo contendo os endereços IP válidos e outro contendo os endereços IP inválidos. O formato de um endereços IP é num1.num.num.num , onde num1 é um número entre 1 a 255 e num é um número entre 0 a 255.\n\nExemplo de endereços IP.\n\n      95.237.235.215\n      98.21.194.240\n      0.141.49.142\n      151.38.224.202\n      245.48.6.119\n      150.92.162.200\n      78.188.196.189\n      179.210.82.204\n      53.276.48.54\n      118.288.217.25\n      18.23.162.61\n      54.158.176.164\n      174.222.156.164\n      121.143.10.62\n      84.109.209.141\n      36.104.39.118\n      109.30.59.448\n      15.128.186.742\n      111.132.182.102\n      247.70.84.75"
+            },
+            {
+              "id": "alg2-lista-10-ex-03",
+              "titulo": "Exercício 03 · Notas acima da média em arquivo",
+              "enunciado": "Algumas vezes queremos armazenar dados em um arquivo texto, onde cada linha corresponderia a um registro. Podemos separar as várias informações de uma linha, utilizando um caractere específico, por exemplo um ponto e vírgula (”;”).\n\nExemplo o arquivo texto alunos.txt\n\n    Jose;10.0\n    Manoel;5.0\n    Carlos;7.0\n    Ana;6.5\n\nNo arquivo alunos.txt cada linha tem os dados de um aluno com seu nome (apenas o primeiro nome);nota separados por ponto e vírgula (”;”).\n\nEscreva um programa que leia as linhas do arquivo alunos.txt . Para cada linha lida, você deve separar o nome e a nota do aluno. Ao final, seu programa deve calcular e informar a média das notas lidas e o nome e nota dos alunos que tem a nota maior que a média das notas lidas."
+            }
+          ]
+        },
+        {
           "id": "recursao-c",
           "nome": "Recursão",
           "exercicios": [
