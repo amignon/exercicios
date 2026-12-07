@@ -1,5 +1,5 @@
 import { elemento } from './modelo.js';
-import { formatarCodigo, formatarResolucao, separarResolucao } from './resolucao.js';
+import { detectarLinguagem, formatarCodigo, formatarResolucao, separarResolucao } from './resolucao.js';
 
 const tags = new Set('a b blockquote br caption code dd del details div dl dt em figcaption figure h1 h2 h3 h4 h5 h6 hr i img kbd li mark ol p pre s samp small span strong sub summary sup table tbody td th thead tr u ul var'.split(' '));
 const descartadas = new Set('audio button embed form iframe input link math meta object script select style svg template textarea video'.split(' '));
@@ -52,6 +52,15 @@ export function copiarEstiloFormatado(origem, destino) {
 function html(destino, texto, opcoes) {
   const modelo = elemento('template');
   modelo.innerHTML = texto;
+  if (opcoes.solucao && !modelo.content.querySelector(':not(p, div, span, br, code)')) {
+    const codigo = textoComQuebras(modelo.content).replaceAll('\u00a0', ' ').trimEnd();
+    const inicio = codigo.trimStart().split(/\r?\n/, 1)[0];
+    const linguagem = detectarLinguagem(inicio);
+    if (linguagem) {
+      destino.append(formatarCodigo(codigo, linguagem));
+      return;
+    }
+  }
   function copiar(no, pai, nivel = 0) {
     if (nivel > 50) return;
     if (no.nodeType === 3) {
@@ -67,7 +76,7 @@ function html(destino, texto, opcoes) {
       const codigo = no.firstElementChild;
       const atributo = codigo?.getAttribute('class');
       const linguagem = atributo?.match(/(?:^|\s)language-([\w+-]+)(?:\s|$)/)?.[1];
-      pai.append(formatarCodigo(no.textContent, linguagem));
+      pai.append(formatarCodigo(textoComQuebras(no), linguagem));
       return;
     }
     const seguro = tags.has(no.localName) ? elemento(no.localName) : pai;
@@ -86,6 +95,25 @@ function html(destino, texto, opcoes) {
     for (const filho of no.childNodes) copiar(filho, seguro, nivel + 1);
   }
   for (const no of modelo.content.childNodes) copiar(no, destino);
+}
+
+function textoComQuebras(pai) {
+  let texto = '';
+  for (const no of pai.childNodes) {
+    if (no.nodeType === 3) texto += no.textContent;
+    else if (no.nodeType === 1) {
+      if (no.localName === 'br') {
+        texto += '\n';
+        continue;
+      }
+      const bloco = no.localName === 'p' || no.localName === 'div';
+      if (bloco && texto && !texto.endsWith('\n')) texto += '\n';
+      const conteudo = textoComQuebras(no);
+      texto += conteudo;
+      if (bloco && (!conteudo || !conteudo.endsWith('\n'))) texto += '\n';
+    }
+  }
+  return texto;
 }
 
 function inline(destino, texto, opcoes) {
