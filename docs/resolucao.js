@@ -7,10 +7,10 @@ const linguagens = {
   js: { nome: 'JavaScript', aliases: ['js', 'javascript'], palavras: 'async await break case catch class const continue default do else export extends finally for from function if import in instanceof let new of return static switch this throw try typeof var while yield', tipos: 'Array BigInt Boolean Map Number Object Promise Set String', funcoes: 'alert console log parseFloat parseInt' }
 };
 
-function detectarLinguagem(texto) {
-  if (/^\s*(?:async\s+)?def\s+\w+\s*\(|^\s*(?:for|while|if)\b[^\n]*:/m.test(texto)) return 'python';
+export function detectarLinguagem(texto) {
+  if (/^\s*(?:async\s+)?def\s+\w+\s*\(|^\s*(?:for|while|if)\b[^\n]*:|^\s*(?:print|input)\s*\(/m.test(texto)) return 'python';
   if (/^\s*(?:package\s+[\w.]+;|(?:public\s+)?class\s+\w+\s*\{|public\s+static\s+void\s+main\s*\()/m.test(texto)) return 'java';
-  if (/^\s*(?:#include\b|(?:void|int|char|float|double|struct\s+\w+)\s+\w+\s*\([^{;]*\)\s*\{)/m.test(texto)) return 'c';
+  if (/^\s*(?:#include\b|(?:void|int|char|float|double|struct\s+\w+)\s+\w+\s*\([^{;]*\)\s*\{|(?:printf|scanf|puts)\s*\([^\n]*\)\s*;)/m.test(texto)) return 'c';
   if (/^\s*(?:async\s+)?function\s+\w+\s*\(|^\s*(?:const|let|var)\s+\w+\s*=/m.test(texto)) return 'js';
   return '';
 }
@@ -88,7 +88,9 @@ export function formatarResolucao(texto) {
 }
 
 export function formatarCodigo(texto, linguagem) {
-  const chave = Object.keys(linguagens).find(id => linguagens[id].aliases.includes(linguagem));
+  const chave = linguagem
+    ? Object.keys(linguagens).find(id => linguagens[id].aliases.includes(linguagem))
+    : detectarLinguagem(texto);
   const painel = elemento('div', undefined, 'code-panel');
   const rotulo = linguagens[chave]?.nome ?? 'Código';
   const pre = elemento('pre');
